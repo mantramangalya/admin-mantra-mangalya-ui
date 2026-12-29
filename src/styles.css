@@ -1,0 +1,130 @@
+@import 'tailwindcss' source('.');
+@import '@fontsource-variable/anek-kannada';
+
+@theme {
+  --font-sans: 'Anek Kannada Variable', 'Noto Sans Kannada', system-ui, sans-serif;
+  --color-kumkum: #7a1f2b;
+  --color-kumkum-dark: #5f1520;
+  --color-kumkum-soft: #f7e9ea;
+  --color-leaf: #2c6248;
+  --color-leaf-soft: #e3f0e8;
+  --color-gold: #e2a21c;
+  --color-gold-soft: #fdf1d3;
+  --color-gold-ink: #704a00;
+  --color-ink: #20262a;
+  --color-mute: #566067;
+  --color-line: #d9dfdc;
+  --color-ground: #f3f6f4;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ground font-sans text-ink;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  * {
+    min-width: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    line-height: 1.25;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-center leading-tight font-semibold transition-colors;
+  }
+  .btn:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+  .btn-main {
+    @apply bg-kumkum text-white hover:bg-kumkum-dark;
+  }
+  .btn-line {
+    @apply border border-line bg-white hover:bg-ground;
+  }
+  .btn-danger {
+    @apply text-kumkum hover:bg-kumkum-soft;
+  }
+  .icon-btn {
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-ground;
+  }
+  .input {
+    @apply block w-full rounded-lg border bg-white px-3 py-2.5 text-base leading-normal;
+    min-height: 2.75rem;
+    border-color: #8d9994;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-kumkum bg-kumkum-soft;
+  }
+  .wrap {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  .whole .wrap {
+    overflow-wrap: break-word;
+  }
+  .panel {
+    @apply rounded-xl border border-line bg-white;
+  }
+  .chip {
+    @apply inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-4 font-medium;
+  }
+  .chip[aria-pressed='true'] {
+    @apply border-kumkum bg-kumkum text-white;
+  }
+  .toran {
+    height: 26px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26'%3E%3Cpath d='M0 2.5h40' stroke='%23e2a21c' stroke-width='3'/%3E%3Cpath d='M10 3c5 6 5 14 0 21C5 17 5 9 10 3Z' fill='%232c6248'/%3E%3Cpath d='M10 6v14' stroke='%238fc0a0'/%3E%3Ccircle cx='30' cy='7' r='4.5' fill='%23e2a21c'/%3E%3C/svg%3E")
+      repeat-x;
+  }
+  .drawer {
+    animation: slide 0.18s ease-out;
+  }
+  .spin {
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

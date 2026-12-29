@@ -1,0 +1,6 @@
+dist
+package-lock.json
+# Earlier portal, still served by GitHub Pages until Cloudflare takes over.
+/assets
+/config.js
+/index.html
