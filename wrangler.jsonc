@@ -3,7 +3,7 @@
   "name": "admin-mantra-mangalya-ui",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist" },
-  // Each deployment connects this address. It must not have another DNS record in Cloudflare.
-  "routes": [{ "pattern": "admin.mantramangalya.in", "custom_domain": true }],
+  // Needs a proxied "admin" record in the DNS of mantramangalya.in: type A, 192.0.2.0 (a placeholder).
+  "routes": [{ "pattern": "admin.mantramangalya.in/*", "zone_name": "mantramangalya.in" }],
   "workers_dev": true,
 }
