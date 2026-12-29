@@ -3,4 +3,7 @@
   "name": "admin-mantra-mangalya-ui",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist" },
+  // Each deployment connects this address. It must not have another DNS record in Cloudflare.
+  "routes": [{ "pattern": "admin.mantramangalya.in", "custom_domain": true }],
+  "workers_dev": true,
 }
